@@ -336,13 +336,16 @@ A, B, C деңгейлі 3 тапсырма құрастыр, әрқайсысы
   let pos=0,target=0;
   const read=()=>{target=scrollY/H()};
   addEventListener('scroll',read,{passive:true});addEventListener('resize',read);read();pos=target;
-  function frame(){
-    pos+=(target-pos)*.1;
+  let last=performance.now();
+  function frame(now){
+    const dt=Math.min(.25,((now||performance.now())-last)/1000);last=now||performance.now();
+    pos+=(target-pos)*(1-Math.exp(-dt*7));
+    if(Math.abs(target-pos)<.0005)pos=target;
     for(let i=0;i<N;i++){
       const t=pos-i, bg=bgs[i], sc=scs[i];
       // background: fades in while the previous one zooms away, then dollies forward
       let bo=t<-1?0:t<-.45?(t+1)/.55:t<.55?1:t<1?1-(t-.55)/.45:0;
-      const bs=1.04+Math.max(-.4,Math.min(1,t))*.3;
+      const bs=t<0?1.04+Math.min(1,-t)*.16:1.04+Math.min(1,t)*.3;
       bg.style.opacity=Math.max(0,Math.min(1,bo)).toFixed(3);
       bg.style.transform=`scale(${bs.toFixed(4)})`;
       bg.style.zIndex=String(t<0?2:1);
