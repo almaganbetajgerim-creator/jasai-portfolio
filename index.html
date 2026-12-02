@@ -3,322 +3,364 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Айгерим Алмаганбет · ЖИ портфолио</title>
-<style>body{margin:0}img{max-width:100%}</style>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: a fixed 3D stage; scrolling flies the camera forward through chapter panels placed along the Z axis */
+/* Layout: full-screen cinematic scenes; scroll dollies the camera into each picture and crossfades to the next */
 :root{
-  --bg:#FBF4E8; --bg2:#F1E6D2; --ink:#0E2E27; --muted:#4D635C;
-  --green:#034D3F; --copper:#B8692C; --card:#FFFBF4; --line:rgba(3,77,63,.16);
-  --glyph:rgba(3,77,63,.13); --shadow:0 30px 80px -30px rgba(3,50,40,.45);
-  --display:"Unbounded","Arial Black",system-ui,sans-serif;
-  --body:"Montserrat","Segoe UI",system-ui,sans-serif;
+  --night:#061C18; --glass:rgba(6,32,27,.62); --cream:#F6ECDC; --soft:rgba(246,236,220,.78);
+  --copper:#D08A4A; --teal:#0E5A4B; --line:rgba(246,236,220,.22);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Montserrat","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#06201B; --bg2:#0B2E27; --ink:#F3EBDD; --muted:#A9BDB5; --green:#5FC7A6; --copper:#E39A5C;
-  --card:#0E322B; --line:rgba(243,235,221,.14); --glyph:rgba(95,199,166,.14); --shadow:0 30px 80px -30px rgba(0,0,0,.8); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#06201B; --bg2:#0B2E27; --ink:#F3EBDD; --muted:#A9BDB5; --green:#5FC7A6; --copper:#E39A5C;
-  --card:#0E322B; --line:rgba(243,235,221,.14); --glyph:rgba(95,199,166,.14); --shadow:0 30px 80px -30px rgba(0,0,0,.8); color-scheme:dark}
-
 [hidden]{display:none!important}
-html{scroll-snap-type:y proximity}
-body{background:radial-gradient(120% 90% at 50% 40%,var(--bg) 40%,var(--bg2)) fixed,var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
-.stage{position:fixed;inset:0;perspective:1100px;perspective-origin:50% 45%;overflow:hidden}
-.world{position:absolute;inset:0;transform-style:preserve-3d}
-.glyph{position:absolute;left:50%;top:50%;font-family:var(--display);color:var(--glyph);font-weight:800;pointer-events:none;will-change:transform,opacity;white-space:nowrap}
-.scene{position:absolute;left:50%;top:50%;width:min(1040px,calc(100vw - 32px));will-change:transform,opacity;transform-style:preserve-3d}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(20px,3.2vw,40px);max-height:84vh;overflow:auto;overscroll-behavior:contain}
-.spacer section{height:100vh;scroll-snap-align:start}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;background:var(--night)}
+body{margin:0;background:var(--night);color:var(--cream);font-family:var(--sans);font-size:15.5px;line-height:1.55}
+img{max-width:100%}
+a{color:inherit}
 
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.12;letter-spacing:-.01em}
-h2{font-size:clamp(24px,3.4vw,40px);color:var(--green)}
-h3{font-size:16px;font-weight:700}
+.stage{position:fixed;inset:0;overflow:hidden;perspective:1000px}
+.scene{display:contents}
+.bg{position:absolute;inset:-2%;background-size:cover;background-position:center;will-change:transform,opacity;opacity:0}
+.bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(4,18,15,.86) 0%,rgba(4,18,15,.55) 38%,rgba(4,18,15,.08) 70%),
+  linear-gradient(180deg,rgba(4,18,15,.55) 0%,transparent 22%,transparent 70%,rgba(4,18,15,.7) 100%)}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:22px;
+  padding-block:calc(84px + env(safe-area-inset-top,0px)) calc(70px + env(safe-area-inset-bottom,0px));
+  padding-left:max(clamp(16px,5vw,72px),env(safe-area-inset-left,0px));padding-right:max(clamp(60px,8vw,120px),env(safe-area-inset-right,0px));
+  opacity:0;visibility:hidden;will-change:transform,opacity;transform-style:preserve-3d}
+.sc>*{max-width:min(760px,100%)}
+.sc.wide>*{max-width:min(1080px,100%)}
+
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.005em;text-shadow:0 2px 30px rgba(0,0,0,.45)}
+h1{font-size:clamp(44px,7.4vw,96px)}
+h2{font-size:clamp(36px,5.6vw,76px)}
+.rule{width:76px;height:2px;background:var(--copper);margin-top:14px}
+.kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--copper)}
 p{margin:0;max-width:62ch}
-.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--copper)}
-.stack{display:flex;flex-direction:column;gap:14px}
-.split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(18px,3vw,36px);align-items:center}
-.split>*{min-width:0}
-.muted{color:var(--muted)}
+.lead{font-size:clamp(16px,1.5vw,19px);color:var(--soft)}
+.glass{background:var(--glass);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px);display:flex;flex-direction:column;gap:12px;max-height:52vh;overflow:auto;overscroll-behavior:contain}
+.glass h3{margin:0;font-size:15px;font-weight:700;color:var(--cream)}
+.muted{color:var(--soft)}
+.quote{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-style:italic;line-height:1.25;color:var(--cream);border-left:2px solid var(--copper);padding-left:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--green)}
+.chip{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;color:var(--cream);background:rgba(6,32,27,.4)}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;background:var(--green);color:var(--card);font-weight:700;text-decoration:none;font-size:14px}
-.btn.alt{background:transparent;color:var(--green);border:1.5px solid var(--green)}
-.btn:focus-visible,.dot:focus-visible,.shot:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
-
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;transform-style:preserve-3d}
-.shot{all:unset;cursor:zoom-in;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);transition:transform .35s ease;transform:translateZ(0)}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--copper);color:#1B0F05;font-weight:700;text-decoration:none;font-size:14px}
+.btn.alt{background:transparent;color:var(--cream);border:1px solid var(--cream)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid3>*,.grid2>*{min-width:0}
+.step{display:flex;flex-direction:column;gap:6px}
+.step b{font-family:var(--serif);font-size:38px;line-height:1;color:var(--copper)}
+.prompt{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:rgba(0,0,0,.3);border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--cream)}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.shots.c5{grid-template-columns:repeat(5,1fr)}
+.shots.c2{grid-template-columns:repeat(2,1fr)}
+.shot{all:unset;cursor:zoom-in;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);transition:transform .3s}
+.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .shot.tall img{aspect-ratio:3/4}
-.shot:hover{transform:translateZ(40px) scale(1.03)}
-
-/* hero */
-.hero{display:grid;grid-template-columns:1fr;gap:22px;text-align:left}
-.logo{width:min(520px,100%);border-radius:16px;display:block}
-.hero h1{font-size:clamp(28px,4.6vw,54px);color:var(--ink)}
-.hero h1 span{color:var(--green)}
-.quote{font-family:var(--display);font-weight:500;font-size:clamp(16px,1.8vw,20px);border-left:3px solid var(--copper);padding-left:14px;color:var(--ink)}
-.hint{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
-.hint i{display:inline-block;width:18px;height:28px;border:2px solid var(--muted);border-radius:10px;position:relative}
-.hint i::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--copper);animation:wheel 1.6s infinite}
-@keyframes wheel{to{transform:translateY(9px);opacity:0}}
-
-/* method steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
-.step{border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.step b{font-family:var(--display);font-size:30px;color:var(--copper);line-height:1}
-.prompt{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--bg2);border-radius:12px;padding:14px 16px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
-
-/* timeline */
-.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
-.tl div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.35}
-.tl div.done{background:var(--green);color:var(--card);border-color:var(--green)}
-.tl small{display:block;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
-.stats{display:flex;flex-wrap:wrap;gap:22px}
+.shot:hover{transform:translateY(-4px) scale(1.03)}
+.ev{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.ev:first-child{border-top:0;padding-top:0}
+.ev small{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--copper);font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:28px}
 .stats div{display:flex;flex-direction:column}
-.stats b{font-family:var(--display);font-size:34px;color:var(--green);font-variant-numeric:tabular-nums}
-.stats span{font-size:13px;color:var(--muted)}
+.stats b{font-family:var(--serif);font-size:50px;line-height:1;color:var(--copper);font-variant-numeric:tabular-nums}
+.stats span{font-size:12.5px;color:var(--soft)}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tl div{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.35}
+.tl div.done{border-color:var(--copper);background:rgba(208,138,74,.14)}
+.tl small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);font-weight:700;margin-bottom:2px}
 
-/* certs */
-.certs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.certs .shot img{aspect-ratio:4/3}
+/* chrome */
+.top{position:fixed;left:0;right:0;top:0;z-index:10;display:flex;align-items:center;gap:22px;
+  padding-block:calc(16px + env(safe-area-inset-top,0px)) 12px;
+  padding-left:max(clamp(16px,3vw,40px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,3vw,40px),env(safe-area-inset-right,0px))}
+.brand{font-weight:600;font-size:15px;letter-spacing:.02em;white-space:nowrap}
+.segs{display:flex;gap:5px;flex:1;max-width:320px}
+.segs i{flex:1;height:3px;border-radius:2px;background:rgba(246,236,220,.25);overflow:hidden;position:relative}
+.segs i::after{content:"";position:absolute;inset:0;background:var(--copper);transform:scaleX(var(--f,0));transform-origin:left}
+.ham{all:unset;cursor:pointer;margin-left:auto;width:28px;height:20px;display:flex;flex-direction:column;justify-content:space-between}
+.ham span{height:2px;background:var(--cream);border-radius:2px}
+.rail{position:fixed;right:max(18px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dot{all:unset;cursor:pointer;width:6px;height:6px;border-radius:50%;background:rgba(246,236,220,.55);transition:.25s}
+.dot.on{background:var(--copper);box-shadow:0 0 0 4px rgba(208,138,74,.25);transform:scale(1.4)}
+.next{all:unset;cursor:pointer;margin-top:14px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--cream);display:grid;place-items:center;font-size:16px}
+.down{all:unset;cursor:pointer;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;font-size:22px;color:var(--cream);animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+.ham:focus-visible,.dot:focus-visible,.next:focus-visible,.down:focus-visible,.btn:focus-visible,.shot:focus-visible,.menu button:focus-visible{outline:2px solid var(--copper);outline-offset:4px}
 
-/* nav */
-.nav{position:fixed;right:max(14px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
-.dot{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:12px;font-weight:600;color:var(--muted)}
-.dot span{opacity:0;transform:translateX(6px);transition:.25s;white-space:nowrap}
-.dot i{width:10px;height:10px;border-radius:50%;border:2px solid var(--green);transition:.25s}
-.dot.on i{background:var(--copper);border-color:var(--copper);transform:scale(1.25)}
-.dot:hover span,.dot.on span{opacity:1;transform:none}
-.bar{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;background:var(--copper);width:0;z-index:6}
-
-/* lightbox */
-.lb{position:fixed;inset:0;background:rgba(4,20,17,.88);display:flex;align-items:center;justify-content:center;z-index:20;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.lb img{max-width:100%;max-height:90vh;border-radius:12px}
-.lb button{all:unset;position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));color:#fff;font-size:30px;cursor:pointer}
+.menu{position:fixed;inset:0;z-index:30;background:rgba(4,18,15,.92);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;gap:6px;
+  padding-left:max(clamp(24px,8vw,120px),env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.menu .kick{margin-bottom:10px}
+.menu button{all:unset;cursor:pointer;font-family:var(--serif);font-size:clamp(26px,3.6vw,42px);line-height:1.2;color:var(--cream)}
+.menu button:hover{color:var(--copper)}
+.menu .x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:max(20px,env(safe-area-inset-right,0px));font-family:var(--sans);font-size:30px}
+.lb{position:fixed;inset:0;background:rgba(2,10,8,.92);display:flex;align-items:center;justify-content:center;z-index:40;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb img{max-height:90vh;border-radius:10px}
+.lb button{all:unset;cursor:pointer;position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));font-size:30px}
+.spacer section{height:100vh;height:100svh;scroll-snap-align:start}
 
 @media (max-width:760px){
-  .split,.steps{grid-template-columns:1fr}
-  .certs{grid-template-columns:repeat(3,1fr)}
-  .nav span{display:none}
-  .card{max-height:80vh}
+  .grid3{grid-template-columns:1fr}
+  .shots,.shots.c5{grid-template-columns:repeat(3,1fr)}
+  .segs{max-width:none}
+  .glass{max-height:48vh}
+  .sc{gap:16px}
+  .bg::after{background:linear-gradient(180deg,rgba(4,18,15,.7),rgba(4,18,15,.5) 40%,rgba(4,18,15,.85))}
 }
-/* flat fallback: reduced motion */
+/* reduced motion: plain stacked scenes */
 .flat html,.flat{scroll-snap-type:none}
 .flat .stage{position:static;perspective:none;overflow:visible}
-.flat .world{position:static;display:flex;flex-direction:column;gap:28px;align-items:center;padding-block:28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.flat .scene{position:relative;left:auto;top:auto;transform:none!important;opacity:1!important;width:min(1040px,100%)}
-.flat .card{max-height:none}
-.flat .glyph,.flat .spacer,.flat .nav{display:none}
-@media (prefers-reduced-motion:reduce){.shot,.dot span,.hint i::after{transition:none;animation:none}}
+.flat .scene{display:block;position:relative;min-height:100vh}
+.flat .bg{opacity:1!important;transform:none!important;inset:0}
+.flat .sc{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;min-height:100vh}
+.flat .spacer,.flat .down{display:none}
+@media (prefers-reduced-motion:reduce){.down{animation:none}.shot{transition:none}}
 </style>
 
-<div class="bar" id="bar"></div>
-<div class="stage" id="stage"><div class="world" id="world">
+<header class="top">
+  <div class="brand">Aigerim / AI</div>
+  <div class="segs" id="segs"></div>
+  <button class="ham" id="ham" aria-label="Мазмұн"><span></span><span></span><span></span></button>
+</header>
 
-  <article class="scene" data-label="Басы">
-    <div class="card hero">
-      <img class="logo" src="img/logo.jpg" alt="JasAI — жасанды интеллект клубы">
-      <div class="stack">
-        <div class="eyebrow">Математика мұғалімі · JasAI клубының жетекшісі</div>
-        <h1>Алмаганбет Айгерим <span>Ортайқызы</span></h1>
-        <p class="muted">Комсомол жалпы орта білім беретін мектебі. Жасанды интеллектіні күнделікті сабаққа, бағалауға және оқушылардың жобаларына қалай енгізетінімді көрсетемін.</p>
-        <p class="quote">ЖИ мұғалімді алмастырмайды. Ол рутинаны алады, ал мен балалармен жұмысқа көбірек уақыт бөлемін.</p>
-        <div class="hint"><i></i> Төмен айналдырыңыз: портфолио 3D кеңістікте ашылады</div>
-      </div>
-    </div>
-  </article>
+<div class="stage" id="stage">
 
-  <article class="scene" data-label="Әдіс">
-    <div class="card stack">
-      <div class="eyebrow">Менің жұмыс тәсілім</div>
-      <h2>Промпт → тексеру → бейімдеу</h2>
-      <div class="steps">
-        <div class="step"><b>1</b><h3>Нақты промпт</h3><p class="muted">Пән, сынып, тақырып, оқу мақсаты, тапсырма шарты және күтілетін жауап форматы.</p></div>
-        <div class="step"><b>2</b><h3>Мазмұнды тексеру</h3><p class="muted">ЖИ ұсынған әр есепті, жауапты және дескрипторды өзім шығарып, тексеремін.</p></div>
-        <div class="step"><b>3</b><h3>Сыныпқа бейімдеу</h3><p class="muted">«Адал азамат» құндылықтары, сараланған деңгейлер, ерекше білім беруді қажет ететін оқушылар.</p></div>
-      </div>
-      <div class="prompt">Сен 9-сыныптың математика мұғалімісің. Тақырып: Виет теоремасы.
+  <div class="scene" data-label="Сабақтағы AI">
+    <div class="bg" style="background-image:url(img/scene1.jpg);background-position:60% 50%"></div>
+    <section class="sc">
+      <div class="kick">Математика мұғалімі · JasAI клубының жетекшісі</div>
+      <div><h1>Сабақтағы AI</h1><div class="rule"></div></div>
+      <p class="lead">Алмаганбет Айгерим Ортайқызы, Комсомол жалпы орта білім беретін мектебі. Жасанды интеллектіні сабаққа, бағалауға, оқушы жобаларына және әріптестерді оқытуға қалай енгізетінімді көрсетемін.</p>
+      <p class="quote">«ЖИ мұғалімді алмастырмайды. Ол рутинаны алады, ал мен балалармен жұмысқа көбірек уақыт бөлемін.»</p>
+    </section>
+  </div>
+
+  <div class="scene" data-label="Менің әдісім">
+    <div class="bg" style="background-image:url(img/scene1.jpg);background-position:85% 60%"></div>
+    <section class="sc wide">
+      <div><h2>Менің әдісім</h2><div class="rule"></div></div>
+      <div class="glass">
+        <div class="grid3">
+          <div class="step"><b>1</b><h3>Нақты промпт</h3><p class="muted">Пән, сынып, тақырып, оқу мақсаты, тапсырма шарты, жауап форматы.</p></div>
+          <div class="step"><b>2</b><h3>Мазмұнды тексеру</h3><p class="muted">ЖИ ұсынған әр есепті, жауапты және дескрипторды өзім шығарып тексеремін.</p></div>
+          <div class="step"><b>3</b><h3>Сыныпқа бейімдеу</h3><p class="muted">«Адал азамат» құндылықтары, A·B·C деңгейлер, ерекше білім беруді қажет ететін оқушылар.</p></div>
+        </div>
+        <div class="prompt">Сен 9-сыныптың математика мұғалімісің. Тақырып: Виет теоремасы.
 Оқу мақсаты: Виет теоремасын квадрат теңдеулерді шешуде қолдану.
-A, B, C деңгейлі 3 тапсырма құрастыр, әрқайсысына дескриптор жаз.
-Жауаптарын бөлек кестемен бер.</div>
-      <div class="chips"><span class="chip">ChatGPT</span><span class="chip">Gemini Canvas</span><span class="chip">Canva</span><span class="chip">Padlet</span><span class="chip">№130 бұйрық бойынша ҚМЖ</span></div>
-    </div>
-  </article>
+A, B, C деңгейлі 3 тапсырма құрастыр, әрқайсысына дескриптор жаз.</div>
+        <div class="chips"><span class="chip">ChatGPT</span><span class="chip">Gemini Canvas</span><span class="chip">Canva</span><span class="chip">Padlet</span><span class="chip">№130 бұйрық бойынша ҚМЖ</span></div>
+      </div>
+    </section>
+  </div>
 
-  <article class="scene" data-label="Ойын">
-    <div class="card split">
-      <div class="stack">
-        <div class="eyebrow">Педагогикалық кейс · 5-сынып</div>
-        <h2>«Кім жүйрік: Сандардың түрлері»</h2>
+  <div class="scene" data-label="Кім жүйрік?">
+    <div class="bg" style="background-image:url(img/scene3.jpg);background-position:70% 50%"></div>
+    <section class="sc">
+      <div class="kick">Педагогикалық кейс · 5-сынып</div>
+      <div><h2>«Кім жүйрік: Сандардың түрлері»</h2><div class="rule"></div></div>
+      <div class="glass">
         <p><b>Мәселе.</b> Жұп, тақ, жай, құрама сандарды бекіткенде тапсырма бірдей, тексеру ұзақ, кейбір оқушы жалығады.</p>
-        <p><b>Шешім.</b> Gemini Canvas арқылы кодсыз интерактивті ойын жасадым. Оқушы санның түрін таңдайды, дұрыс жауап берсе кейіпкері алға жылжиды, мәреге бірінші жеткен жеңеді.</p>
-        <p class="muted">Мұғалім тексеруші емес, бағыттаушы болады.</p>
+        <p><b>Шешім.</b> Gemini Canvas арқылы кодсыз ойын жасадым: оқушы санның түрін таңдайды, дұрыс жауап берсе кейіпкері алға жылжиды, мәреге бірінші жеткен жеңеді.</p>
+        <p class="muted">Келесі қадам: бөлшек, пайыз, фигуралар бойынша ойындар сериясы, адаптивті деңгейлер және әріптестерге «No-code ойын» шеберлік сағаты.</p>
         <div class="btns">
           <a class="btn" href="https://gemini.google.com/share/86f3fad2347d" target="_blank" rel="noopener">Ойынды ашу ↗</a>
           <a class="btn alt" href="https://www.youtube.com/watch?v=zg--jZsG7dc" target="_blank" rel="noopener">Бейнесі ↗</a>
         </div>
       </div>
-      <div class="stack">
-        <h3>Келесі қадамдар</h3>
-        <div class="tl" style="grid-template-columns:1fr">
-          <div><small>Кеңейту</small>Бөлшек, пайыз, геометриялық фигуралар бойынша ойындар сериясы</div>
-          <div><small>Адаптив</small>Оқушының жауабына қарай тапсырма автоматты түрде қиындайды</div>
-          <div><small>Тарату</small>Әріптестерге «No-code ойын» шеберлік сағаты және промпттар жинағы</div>
-          <div><small>Мобильді</small>Смартфонда сабақтан тыс жаттығу</div>
+    </section>
+  </div>
+
+  <div class="scene" data-label="Виет теоремасы">
+    <div class="bg" style="background-image:url(img/scene2.jpg);background-position:60% 50%"></div>
+    <section class="sc">
+      <div class="kick">Ашық сабақ · 9-сынып алгебра</div>
+      <div><h2>Виет теоремасы</h2><div class="rule"></div></div>
+      <div class="glass">
+        <p>«Әділет» детективтік агенттігі: <b>Жоғалған теңге</b>. Оқушылар айғақ жинап, мұрағат хатын шешеді және түбірлер арқылы сейфті ашады.</p>
+        <p class="muted">Сабақтың 18 иллюстрациясын ЖИ көмегімен жасадым: кейіпкерлер, слайдтар, «жас, тәжірибелі, бас тергеуші» деңгейлік тапсырмалары.</p>
+        <div class="shots">
+          <button class="shot" aria-label="Іс ашылды"><img src="img/det1.jpg" alt="Іс ашылды" loading="lazy"></button>
+          <button class="shot" aria-label="Адал тергеуші анты"><img src="img/det2.jpg" alt="Адал тергеуші анты" loading="lazy"></button>
+          <button class="shot" aria-label="Айғақ жинау"><img src="img/det3.jpg" alt="Айғақ жинау" loading="lazy"></button>
+          <button class="shot" aria-label="Виет теоремасы слайды"><img src="img/det5.jpg" alt="Виет теоремасы" loading="lazy"></button>
         </div>
       </div>
-    </div>
-  </article>
+    </section>
+  </div>
 
-  <article class="scene" data-label="Ашық сабақ">
-    <div class="card split">
-      <div class="stack">
-        <div class="eyebrow">Ашық сабақ · 9-сынып алгебра</div>
-        <h2>«Әділет» детективтік агенттігі: Жоғалған теңге</h2>
-        <p>Виет теоремасын тергеу ойыны ретінде өткіздім. Оқушылар айғақ жинап, мұрағат хатын шешіп, түбірлер арқылы сейфті ашады.</p>
-        <p class="muted">Сабақтың 18 иллюстрациясын ЖИ көмегімен жасадым: кейіпкерлер, слайдтар, деңгейлік тапсырмалар (жас, тәжірибелі, бас тергеуші).</p>
-        <div class="chips"><span class="chip">18 ЖИ-сурет</span><span class="chip">A · B · C деңгейлер</span><span class="chip">Адал азамат</span></div>
-      </div>
-      <div class="shots">
-        <button class="shot" aria-label="Іс ашылды слайды"><img src="img/det1.jpg" alt="Іс ашылды" loading="lazy"></button>
-        <button class="shot" aria-label="Адал тергеуші анты слайды"><img src="img/det2.jpg" alt="Адал тергеуші анты" loading="lazy"></button>
-        <button class="shot" aria-label="Айғақ жинау слайды"><img src="img/det3.jpg" alt="Айғақ жинау" loading="lazy"></button>
-        <button class="shot" aria-label="Виет теоремасы слайды"><img src="img/det5.jpg" alt="Виет теоремасы" loading="lazy"></button>
-      </div>
-    </div>
-  </article>
-
-  <article class="scene" data-label="Материалдар">
-    <div class="card split">
-      <div class="shots">
-        <button class="shot tall" aria-label="Жұмыс парағы"><img src="img/ws1.jpg" alt="5-сынып жұмыс парағы" loading="lazy"></button>
-        <button class="shot tall" aria-label="Есте сақтау парағы"><img src="img/ws2.jpg" alt="Есте сақтау парағы" loading="lazy"></button>
-        <button class="shot" aria-label="Журнал мұқабасы"><img src="img/jr1.jpg" alt="Математика пәні мұғалімінің журналы" loading="lazy"></button>
-        <button class="shot" aria-label="Баға қою кестесі"><img src="img/jr2.jpg" alt="Баға қою кестесі" loading="lazy"></button>
-      </div>
-      <div class="stack">
-        <div class="eyebrow">Күнделікті жұмыс</div>
-        <h2>Жұмыс парақтары мен журнал</h2>
-        <p>5-сыныпқа арналған жұмыс парақтары мен «есте сақтау парақтарын», мұғалім журналының мұқабасы мен баға қою кестелерін ChatGPT және Gemini көмегімен жобаладым.</p>
+  <div class="scene" data-label="Материалдар">
+    <div class="bg" style="background-image:url(img/scene2.jpg);background-position:95% 40%"></div>
+    <section class="sc">
+      <div class="kick">Күнделікті жұмыс</div>
+      <div><h2>Жұмыс парақтары мен журнал</h2><div class="rule"></div></div>
+      <div class="glass">
+        <p>5-сыныпқа арналған жұмыс парақтарын, «есте сақтау парақтарын», мұғалім журналының мұқабасы мен баға қою кестелерін ChatGPT және Gemini көмегімен жобаладым.</p>
         <p class="muted">ЖИ дайын жоба береді, ал құрылымы мен есептерін әрдайым өзім тексеріп, түзетемін.</p>
+        <div class="shots">
+          <button class="shot tall" aria-label="Жұмыс парағы"><img src="img/ws1.jpg" alt="Жұмыс парағы" loading="lazy"></button>
+          <button class="shot tall" aria-label="Есте сақтау парағы"><img src="img/ws2.jpg" alt="Есте сақтау парағы" loading="lazy"></button>
+          <button class="shot tall" aria-label="Журнал мұқабасы"><img src="img/jr1.jpg" alt="Журнал мұқабасы" loading="lazy"></button>
+          <button class="shot tall" aria-label="Баға қою кестесі"><img src="img/jr2.jpg" alt="Баға қою кестесі" loading="lazy"></button>
+        </div>
       </div>
-    </div>
-  </article>
+    </section>
+  </div>
 
-  <article class="scene" data-label="Жоба">
-    <div class="card split">
-      <div class="stack">
-        <div class="eyebrow">Ғылыми жетекшілік · «Зерде» конкурсы</div>
-        <h2>AQYL MEKEN: Arduino ақылды үйі</h2>
-        <p>8-сынып оқушысымен бірге датчиктер арқылы басқарылатын ақылды үй макетін жасадық: адам жақындаса есік ашылады, жарық жанады, температура 28,9 °C-тан асса желдеткіш қосылады.</p>
-        <p class="muted">Үйдің 3D моделін ЖИ көмегімен жобалап, FlashForge принтерінде басып шығаруға 16 бөлшекке бөлдік.</p>
-        <div class="chips"><span class="chip">Arduino</span><span class="chip">3D басып шығару</span><span class="chip">STEM</span></div>
+  <div class="scene" data-label="AQYL MEKEN">
+    <div class="bg" style="background-image:url(img/scene4.jpg);background-position:10% 50%"></div>
+    <section class="sc">
+      <div class="kick">Ғылыми жетекшілік · «Зерде» конкурсы</div>
+      <div><h2>AQYL MEKEN</h2><div class="rule"></div></div>
+      <div class="glass">
+        <p>8-сынып оқушысымен бірге Arduino негізіндегі ақылды үй макетін жасадық: адам жақындаса есік ашылады, жарық жанады, температура 28,9 °C-тан асса желдеткіш қосылады.</p>
+        <p class="muted">Үйдің 3D моделін ЖИ көмегімен жобалап, 3D принтерде басып шығаруға 16 бөлшекке бөлдік.</p>
+        <div class="shots c2">
+          <button class="shot" aria-label="Үйдің 3D бөлшектері"><img src="img/h1.jpg" alt="Ақылды үйдің 3D бөлшектері" loading="lazy"></button>
+          <button class="shot" aria-label="Үй макетінің жиынтығы"><img src="img/h2.jpg" alt="Үй макетінің жиынтығы" loading="lazy"></button>
+        </div>
       </div>
-      <div class="shots">
-        <button class="shot" aria-label="Үйдің 3D бөлшектері"><img src="img/h1.jpg" alt="Ақылды үйдің 3D бөлшектері" loading="lazy" style="aspect-ratio:4/3"></button>
-        <button class="shot" aria-label="Үй макетінің бөлшектері"><img src="img/h2.jpg" alt="Үй макетінің жиынтығы" loading="lazy" style="aspect-ratio:4/3"></button>
-      </div>
-    </div>
-  </article>
+    </section>
+  </div>
 
-  <article class="scene" data-label="JasAI клубы">
-    <div class="card stack">
-      <div class="eyebrow">Мектептің ЖИ жұмыс тобы · 2026–2027</div>
-      <h2>JasAI клубы: әріптестерді үйретемін</h2>
-      <div class="stats">
-        <div><b>24</b><span>жылдық жоспардағы кездесу</span></div>
-        <div><b>6</b><span>өткен отырыс (18.10 дейін)</span></div>
-        <div><b>7</b><span>тұрақты қатысушы педагог</span></div>
+  <div class="scene" data-label="Семинарлар">
+    <div class="bg" style="background-image:url(img/scene3.jpg);background-position:85% 50%"></div>
+    <section class="sc">
+      <div class="kick">Тәжірибе тарату</div>
+      <div><h2>Семинарлар</h2><div class="rule"></div></div>
+      <div class="glass">
+        <div class="ev">
+          <small>29 наурыз 2025</small>
+          <h3>«Жаңа әдіс-тәсілдер көрмесі» семинары</h3>
+          <p class="muted">Цифрлы білім беру платформалары мен ЖИ түрлерімен таныстыру, оқытуға тиімді құралды таңдауға бағыт беру.</p>
+          <div class="btns"><a class="btn alt" href="https://www.instagram.com/reel/DHyFLqSo-zz/" target="_blank" rel="noopener">Instagram ↗</a></div>
+        </div>
+        <div class="ev">
+          <small>30 қазан 2026 · STEM кабинеті · спикер</small>
+          <h3>«ЖИ арқылы сабақ жоспарын әзірлеу»</h3>
+          <p class="muted">Нақты промпт құрастыру, №130 бұйрық құрылымы бойынша ҚМЖ, сабақ мақсатынан кейін «Адал азамат» құндылықтарын кіріктіру, ерекше білім беруді қажет ететін оқушыларға тапсырмаларды бейімдеу.</p>
+          <div class="btns"><a class="btn alt" href="https://www.instagram.com/reel/DfHKn9lIhN7/" target="_blank" rel="noopener">Instagram ↗</a></div>
+        </div>
       </div>
-      <div class="tl">
-        <div class="done"><small>11 қыркүйек</small>Жұмыс тобын құру, жылдық жоспар</div>
-        <div class="done"><small>18 қыркүйек</small>«Жасанды интеллект дегеніміз не?»</div>
-        <div class="done"><small>25 қыркүйек</small>Промпт құрастыру негіздері</div>
-        <div class="done"><small>2 қазан</small>ChatGPT — мұғалімнің цифрлық көмекшісі</div>
-        <div class="done"><small>9 қазан</small>ЖИ арқылы сабақ жоспарын әзірлеу</div>
-        <div class="done"><small>30 қазан · спикер</small>Пән мұғалімдеріне тәжірибе алмасу алаңы, STEM кабинеті</div>
-        <div><small>Алда</small>Сараланған тапсырмалар, Canva, ЖИ және бағалау</div>
-        <div><small>Алда</small>Инклюзив, промпттар банкі, «ЖИ шебері – 2027»</div>
+    </section>
+  </div>
+
+  <div class="scene" data-label="JasAI клубы">
+    <div class="bg" style="background-image:url(img/scene4.jpg);background-position:65% 50%"></div>
+    <section class="sc">
+      <div class="kick">Мектептің ЖИ жұмыс тобы · 2026–2027</div>
+      <div><h2>JasAI клубы</h2><div class="rule"></div></div>
+      <div class="glass">
+        <div class="stats">
+          <div><b>24</b><span>жоспардағы кездесу</span></div>
+          <div><b>6</b><span>өткен отырыс</span></div>
+          <div><b>7</b><span>қатысушы педагог</span></div>
+        </div>
+        <div class="tl">
+          <div class="done"><small>11 қыркүйек</small>Топты құру, жылдық жоспар</div>
+          <div class="done"><small>18 қыркүйек</small>«Жасанды интеллект дегеніміз не?»</div>
+          <div class="done"><small>25 қыркүйек</small>Промпт құрастыру негіздері</div>
+          <div class="done"><small>2 қазан</small>ChatGPT, мұғалімнің цифрлық көмекшісі</div>
+          <div class="done"><small>9 қазан</small>ЖИ арқылы сабақ жоспары</div>
+          <div class="done"><small>30 қазан</small>Пән мұғалімдеріне тәжірибе алмасу</div>
+          <div><small>Алда</small>Сараланған тапсырмалар, Canva, ЖИ және бағалау</div>
+          <div><small>Алда</small>Инклюзив, промпттар банкі, «ЖИ шебері – 2027»</div>
+        </div>
       </div>
-      <div class="btns"><a class="btn alt" href="https://www.instagram.com/reel/DfHKn9lIhN7/" target="_blank" rel="noopener">30 қазандағы кездесу, Instagram ↗</a></div>
-    </div>
-  </article>
+    </section>
+  </div>
 
-  <article class="scene" data-label="Жетістіктер">
-    <div class="card stack">
-      <div class="eyebrow">2026 жыл</div>
-      <h2>Жетістіктер</h2>
-      <p class="muted">Облыстық дипломдар, сертификаттар және алғыс хаттар. ЖИ олимпиадасы мен «Зерделі» байқауына қатысу.</p>
-      <div class="certs">
-        <button class="shot" aria-label="Марапат 1"><img src="img/c1.jpg" alt="Диплом" loading="lazy"></button>
-        <button class="shot" aria-label="Марапат 2"><img src="img/c2.jpg" alt="Диплом" loading="lazy"></button>
-        <button class="shot" aria-label="Марапат 3"><img src="img/c3.jpg" alt="Алғыс хат" loading="lazy"></button>
-        <button class="shot" aria-label="Марапат 4"><img src="img/c4.jpg" alt="Сертификат" loading="lazy"></button>
-        <button class="shot" aria-label="Марапат 5"><img src="img/c5.jpg" alt="Диплом" loading="lazy"></button>
+  <div class="scene" data-label="Жетістіктер">
+    <div class="bg" style="background-image:url(img/scene4.jpg);background-position:95% 60%"></div>
+    <section class="sc wide">
+      <div class="kick">2026 жыл</div>
+      <div><h2>Жетістіктер</h2><div class="rule"></div></div>
+      <div class="glass">
+        <p class="muted">Облыстық дипломдар, сертификаттар және алғыс хаттар. ЖИ олимпиадасы мен «Зерделі» байқауына қатысу.</p>
+        <div class="shots c5">
+          <button class="shot" aria-label="Марапат 1"><img src="img/c1.jpg" alt="Марапат" loading="lazy"></button>
+          <button class="shot" aria-label="Марапат 2"><img src="img/c2.jpg" alt="Марапат" loading="lazy"></button>
+          <button class="shot" aria-label="Марапат 3"><img src="img/c3.jpg" alt="Марапат" loading="lazy"></button>
+          <button class="shot" aria-label="Марапат 4"><img src="img/c4.jpg" alt="Марапат" loading="lazy"></button>
+          <button class="shot" aria-label="Марапат 5"><img src="img/c5.jpg" alt="Марапат" loading="lazy"></button>
+        </div>
       </div>
-    </div>
-  </article>
+    </section>
+  </div>
 
-  <article class="scene" data-label="Қорытынды">
-    <div class="card stack" style="text-align:center;align-items:center">
-      <img class="logo" src="img/logo.jpg" alt="JasAI" style="width:min(360px,100%)">
-      <h2>ЖИ — мұғалімнің көмекшісі</h2>
-      <p class="muted">Ойын арқылы оқушы күрделі тақырыпты жеңіл қабылдайды. Мұғалім тексеруші емес, бағыттаушы болады.</p>
-      <p class="quote" style="text-align:left">Рақмет! Сұрақтарыңызды күтемін.</p>
-    </div>
-  </article>
+  <div class="scene" data-label="Білім кемесі">
+    <div class="bg" style="background-image:url(img/scene3.jpg);background-position:50% 50%"></div>
+    <section class="sc">
+      <div><h2>Білім кемесі</h2><div class="rule"></div></div>
+      <p class="lead">Ойын арқылы оқушы күрделі тақырыпты жеңіл қабылдайды. Мұғалім тексеруші емес, бағыттаушы болады.</p>
+      <p class="quote">«ЖИ — мұғалімнің көмекшісі. Рақмет! Сұрақтарыңызды күтемін.»</p>
+    </section>
+  </div>
 
-</div></div>
+</div>
+
+<nav class="rail" id="rail" aria-label="Бөлімдер"></nav>
+<button class="down" id="down" aria-label="Келесі бөлім">⌄</button>
 <div class="spacer" id="spacer" aria-hidden="true"></div>
-<nav class="nav" id="nav" aria-label="Бөлімдер"></nav>
+<div class="menu" id="menu" hidden><button class="x" id="mx" aria-label="Жабу">×</button><div class="kick">Мазмұны</div></div>
 <div class="lb" id="lb" hidden><button id="lbx" aria-label="Жабу">×</button><img id="lbi" alt=""></div>
 
 <script>
 (function(){
   const root=document.documentElement, scenes=[...document.querySelectorAll('.scene')], N=scenes.length;
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // lightbox
-  const lb=document.getElementById('lb'), lbi=document.getElementById('lbi');
+  const H=()=>innerHeight, go=i=>scrollTo({top:Math.max(0,Math.min(N-1,i))*H(),behavior:'smooth'});
+  const lb=document.getElementById('lb'), lbi=document.getElementById('lbi'), menu=document.getElementById('menu');
   document.querySelectorAll('.shot').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');lbi.src=i.src;lbi.alt=i.alt;lb.hidden=false}));
   lb.addEventListener('click',e=>{if(e.target!==lbi)lb.hidden=true});
-  addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
-  if(reduce){root.classList.add('flat');return}
+  document.getElementById('ham').onclick=()=>menu.hidden=false;
+  document.getElementById('mx').onclick=()=>menu.hidden=true;
+  const rail=document.getElementById('rail'), segs=document.getElementById('segs');
+  scenes.forEach((s,i)=>{
+    const d=document.createElement('button');d.className='dot';d.setAttribute('aria-label',s.dataset.label);d.onclick=()=>go(i);rail.appendChild(d);
+    segs.appendChild(document.createElement('i'));
+    const m=document.createElement('button');m.textContent=s.dataset.label;m.onclick=()=>{menu.hidden=true;go(i)};menu.appendChild(m);
+  });
+  const nx=document.createElement('button');nx.className='next';nx.textContent='→';nx.setAttribute('aria-label','Келесі бөлім');rail.appendChild(nx);
+  let cur=0;
+  nx.onclick=()=>go(cur+1);document.getElementById('down').onclick=()=>go(cur+1);
+  addEventListener('keydown',e=>{if(e.key==='Escape'){lb.hidden=true;menu.hidden=true}});
+  const dots=[...rail.querySelectorAll('.dot')], bars=[...segs.children];
 
-  const SP=1500, world=document.getElementById('world'), spacer=document.getElementById('spacer'), nav=document.getElementById('nav'), bar=document.getElementById('bar');
-  spacer.innerHTML='<section></section>'.repeat(N);
-  scenes.forEach((s,i)=>{const b=document.createElement('button');b.className='dot';b.innerHTML='<span>'+s.dataset.label+'</span><i></i>';b.setAttribute('aria-label',s.dataset.label);b.onclick=()=>scrollTo({top:i*innerHeight,behavior:'smooth'});nav.appendChild(b)});
-  const dots=[...nav.children];
-  // floating math glyphs
-  const G=['π','√x','x²','Σ','∞','Δ','sin α','a+b','∫','%','≠','D=b²−4ac','x₁+x₂','∠','⅓','AI','{ }','01'];
-  const glyphs=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  for(let k=0;k<46;k++){const g=document.createElement('div');g.className='glyph';g.textContent=G[k%G.length];
-    const o={el:g,x:(rnd()-.5)*2.4,y:(rnd()-.5)*1.8,z:-rnd()*SP*(N+1),s:20+rnd()*60};g.style.fontSize=o.s+'px';world.appendChild(g);glyphs.push(o)}
-  let cam=0,target=0,active=-1;
-  function readScroll(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);const p=scrollY/max;target=p*SP*(N-1);bar.style.width=(p*100)+'%'}
-  addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',readScroll);readScroll();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){root.classList.add('flat');return}
+  document.getElementById('spacer').innerHTML='<section></section>'.repeat(N);
+  const bgs=scenes.map(s=>s.querySelector('.bg')), scs=scenes.map(s=>s.querySelector('.sc'));
+  let pos=0,target=0;
+  const read=()=>{target=scrollY/H()};
+  addEventListener('scroll',read,{passive:true});addEventListener('resize',read);read();pos=target;
   function frame(){
-    cam+=(target-cam)*.09;
-    const W=innerWidth,H=innerHeight,wide=W>900;
-    scenes.forEach((s,i)=>{
-      const dz=cam-i*SP; let x=0,ry=0,o;
-      const side=i%2?1:-1;
-      if(dz<0){const t=Math.min(1,-dz/SP);x=wide?side*t*W*.22:0;ry=wide?-side*t*14:0;o=Math.max(0,1-(-dz-SP*.2)/(SP*1.6))}
-      else{x=side*(dz/SP)*W*(wide?.7:.3);ry=-side*(dz/SP)*25;o=Math.max(0,1-dz/650)}
-      s.style.transform=`translate(-50%,-50%) translate3d(${x}px,0,${dz}px) rotateY(${ry}deg)`;
-      s.style.opacity=o.toFixed(3);s.style.visibility=o<.01?'hidden':'visible';
-      s.style.pointerEvents=Math.abs(dz)<SP*.35?'auto':'none';
-      s.style.zIndex=String(1000-i);
-    });
-    const span=SP*(N+1);
-    glyphs.forEach(g=>{let z=((g.z+cam)%span+span)%span-span+SP*.4;const o=z>-SP*3?Math.min(1,(z+SP*3)/SP)*Math.max(0,1-Math.max(0,z)/500):0;
-      g.el.style.transform=`translate(-50%,-50%) translate3d(${g.x*W*.6}px,${g.y*H*.6}px,${z}px)`;g.el.style.opacity=o.toFixed(3)});
-    const a=Math.round(cam/SP);if(a!==active){active=a;dots.forEach((d,i)=>d.classList.toggle('on',i===a))}
+    pos+=(target-pos)*.1;
+    for(let i=0;i<N;i++){
+      const t=pos-i, bg=bgs[i], sc=scs[i];
+      // background: fades in while the previous one zooms away, then dollies forward
+      let bo=t<-1?0:t<-.45?(t+1)/.55:t<.55?1:t<1?1-(t-.55)/.45:0;
+      const bs=1.04+Math.max(-.4,Math.min(1,t))*.3;
+      bg.style.opacity=Math.max(0,Math.min(1,bo)).toFixed(3);
+      bg.style.transform=`scale(${bs.toFixed(4)})`;
+      bg.style.zIndex=String(t<0?2:1);
+      // content: arrives from depth, flies past the camera
+      let z,o,y;
+      if(t<0){z=t*900;o=1+t*2.2;y=-t*40}else{z=t*700;o=1-t*2.6;y=-t*60}
+      o=Math.max(0,Math.min(1,o));
+      sc.style.opacity=o.toFixed(3);sc.style.visibility=o<.01?'hidden':'visible';
+      sc.style.transform=`translate3d(0,${y}px,${z}px)`;
+      sc.style.zIndex=String(t<0?4:3);
+      sc.style.pointerEvents=Math.abs(t)<.3?'auto':'none';
+      bars[i].style.setProperty('--f',Math.max(0,Math.min(1,pos-i+1)).toFixed(3));
+    }
+    const a=Math.max(0,Math.min(N-1,Math.round(pos)));
+    if(a!==cur||!dots[a].classList.contains('on')){cur=a;dots.forEach((d,i)=>d.classList.toggle('on',i===a))}
     requestAnimationFrame(frame);
   }
   frame();
 })();
 </script>
+</html>
